@@ -1,0 +1,4 @@
+variant,test_accuracy,size_mb,gzip_size_mb,latency_ms_batch1,latency_ms_batch1_p90,throughput_samples_per_s_batch128,backend,quantized_linear_layers,quantized_conv_layers,input_scale,input_zero_point,input_range_min,input_range_max
+float32,0.9202,3.992824,3.711731,0.36454101791605353,0.36754197208210826,2541.175201148184,none (float32),,,,,,
+dynamic_int8,0.9201,1.280492,0.997431,1.9992499728687108,2.015083038713783,2323.345934455418,qnnpack,2,0,,,,
+static_int8_calib_500_real,0.9201,1.00546,0.729337,4.1074374748859555,4.138665972277522,3167.8251518454963,qnnpack,2,3,0.011103834956884384,73,-0.81057995185256,2.020897962152958
