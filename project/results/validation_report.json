@@ -1,0 +1,61 @@
+{
+  "images": 2527,
+  "images_per_class": {
+    "cardboard": 403,
+    "glass": 501,
+    "metal": 410,
+    "paper": 594,
+    "plastic": 482,
+    "trash": 137
+  },
+  "smallest_class_share": 0.05421448357736446,
+  "largest_class_share": 0.23506133755441236,
+  "undecodable_images": [],
+  "image_sizes": {
+    "512x384": 2527
+  },
+  "colour_modes": {
+    "RGB": 2527
+  },
+  "duplicate_groups": 3,
+  "removed_extra_copies_same_class": 0,
+  "removed_conflicting_labels": 6,
+  "duplicate_examples": [
+    [
+      "data/trashnet/images/glass/glass115.jpg",
+      "data/trashnet/images/metal/metal91.jpg"
+    ],
+    [
+      "data/trashnet/images/glass/glass176.jpg",
+      "data/trashnet/images/plastic/plastic152.jpg"
+    ],
+    [
+      "data/trashnet/images/glass/glass389.jpg",
+      "data/trashnet/images/plastic/plastic332.jpg"
+    ]
+  ],
+  "cross_class_duplicate_groups": [
+    [
+      "glass:data/trashnet/images/glass/glass115.jpg",
+      "metal:data/trashnet/images/metal/metal91.jpg"
+    ],
+    [
+      "glass:data/trashnet/images/glass/glass176.jpg",
+      "plastic:data/trashnet/images/plastic/plastic152.jpg"
+    ],
+    [
+      "glass:data/trashnet/images/glass/glass389.jpg",
+      "plastic:data/trashnet/images/plastic/plastic332.jpg"
+    ]
+  ],
+  "checks": {
+    "all_expected_classes_present": true,
+    "no_unknown_class_folders": true,
+    "all_images_decode": true
+  },
+  "warnings": {
+    "no_duplicates_within_a_class": true,
+    "no_cross_class_duplicates": false
+  },
+  "passed": true
+}

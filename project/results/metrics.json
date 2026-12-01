@@ -1,0 +1,128 @@
+{
+  "model": "mobilenet_v3_small, ImageNet weights, fine-tuned",
+  "dataset": "TrashNet dataset-resized, test split",
+  "manifest_sha256": "9ac0df1505e34e3b0e609846410c065b1d839ee624cb0a95e208bac1a96718c8",
+  "test_images": 379,
+  "best_epoch": 11,
+  "epochs": 15,
+  "train_seconds": 2267.192014708009,
+  "best_val_macro_f1": 0.9110080976476173,
+  "test_accuracy": 0.9050131926121372,
+  "test_macro_f1": 0.8973261518041061,
+  "test_loss": 0.2913851769429713,
+  "per_class": {
+    "cardboard": {
+      "precision": 0.9180327868852459,
+      "recall": 0.9180327868852459,
+      "f1": 0.9180327868852459,
+      "support": 61
+    },
+    "glass": {
+      "precision": 0.8717948717948718,
+      "recall": 0.9066666666666666,
+      "f1": 0.8888888888888888,
+      "support": 75
+    },
+    "metal": {
+      "precision": 0.855072463768116,
+      "recall": 0.9516129032258065,
+      "f1": 0.9007633587786259,
+      "support": 62
+    },
+    "paper": {
+      "precision": 0.9247311827956989,
+      "recall": 0.9662921348314607,
+      "f1": 0.945054945054945,
+      "support": 89
+    },
+    "plastic": {
+      "precision": 0.9365079365079365,
+      "recall": 0.8194444444444444,
+      "f1": 0.8740740740740741,
+      "support": 72
+    },
+    "trash": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 20
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "cardboard",
+      "glass",
+      "metal",
+      "paper",
+      "plastic",
+      "trash"
+    ],
+    "rows_true_cols_predicted": [
+      [
+        56,
+        1,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        68,
+        4,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        2,
+        59,
+        0,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        86,
+        0,
+        0
+      ],
+      [
+        1,
+        7,
+        4,
+        1,
+        59,
+        0
+      ],
+      [
+        1,
+        0,
+        2,
+        2,
+        0,
+        15
+      ]
+    ]
+  },
+  "parameters": 1524006,
+  "model_file_mb": 6.226306,
+  "latency_ms_batch1_1thread_median": 16.78483298746869,
+  "latency_ms_batch1_1thread_p90": 16.89945801626891,
+  "latency_ms_batch1_8threads_median": 37.48979099327698,
+  "hardware": "Apple M1 Pro CPU",
+  "torch_version": "2.3.1",
+  "targets": {
+    "macro_f1": 0.85,
+    "latency_ms": 50,
+    "size_mb": 5
+  },
+  "meets_targets": {
+    "macro_f1": true,
+    "latency_ms": true,
+    "size_mb": false
+  }
+}

@@ -1,0 +1,42 @@
+# Individual project: offline waste classification (TrashNet)
+# Baseline configuration. Every run is this file plus --set overrides.
+
+experiment:
+  name: waste_baseline
+  seed: 42
+  mlflow_experiment: project_waste
+  tracking_uri: project/mlruns          # git-ignored
+
+data:
+  url: https://github.com/garythung/trashnet/raw/master/data/dataset-resized.zip
+  sha256: 0bf472790f8b20e5c950d5b5012a9d38af0d3392efd65f8ce171334fc16b07c2
+  raw_dir: data/trashnet                # git-ignored
+  classes: [cardboard, glass, metal, paper, plastic, trash]
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  image_size: 224
+  resize: 256
+  num_workers: 0
+
+model:
+  name: mobilenet_v3_small
+  pretrained: imagenet                  # torchvision IMAGENET1K_V1 weights
+  dropout: 0.2
+
+train:
+  epochs: 15
+  batch_size: 32
+  optimizer: adamw
+  lr: 0.0005
+  weight_decay: 0.0001
+  scheduler: cosine
+  label_smoothing: 0.0
+
+evaluation:
+  latency_threads: 1
+  latency_warmup: 20
+  latency_runs: 100
+
+targets:                                # from lab06/proposal.md
+  macro_f1: 0.85
+  latency_ms: 50
+  size_mb: 5
