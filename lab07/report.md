@@ -393,9 +393,14 @@ All 25 pass.
   latency matched everywhere (about 0.36 ms for the baseline), but batch-128
   throughput measured inside the training scripts (`baseline.csv`,
   `distillation.csv`) was about 50% higher than in `latency.py` (3,793 vs
-  about 2,500 samples/s for the baseline). I did not find the cause, so
-  this report uses only `latency.py` numbers, which come from one process
-  under the same conditions.
+  about 2,500 samples/s for the baseline). The cause was found in Lab 8:
+  `torch.set_num_threads(1)` does not shrink a thread pool that an earlier
+  8-thread run (training or evaluation) has already created. Those
+  "1-thread" batch-128 runs actually used about 2.25 CPU cores (CPU time /
+  wall time), so they were faster. `latency.py` runs its first model on
+  1 thread, so its numbers really are single-threaded (2,521 samples/s,
+  CPU / wall time 1.01 in the same check). This report uses only
+  `latency.py` numbers.
 - **Energy is estimated**, not measured (see Task 5).
 - The pruned models got 3 more epochs than the baseline. The 0%-sparsity
   fine-tuned models are the fair reference, and the report compares
