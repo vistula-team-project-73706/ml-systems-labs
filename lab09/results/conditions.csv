@@ -1,0 +1,7 @@
+time,script,power_source,battery_percent,load_average_1min,cpu_percent_1s,load_flag,machine
+2026-12-04T15:52:38,latency.py,AC Power,59,2.72,21.5,HIGH,arm64
+2026-12-04T15:52:45,throughput.py,AC Power,59,3.71,27.6,HIGH,arm64
+2026-12-04T15:53:39,threads.py,AC Power,59,7.96,26.2,HIGH,arm64
+2026-12-04T15:54:38,roofline.py,AC Power,59,11.6,25.8,HIGH,arm64
+2026-12-04T15:55:07,compare.py,AC Power,59,10.92,26.0,HIGH,arm64
+2026-12-04T15:55:53,energy.py,AC Power,59,9.33,25.2,HIGH,arm64
