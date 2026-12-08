@@ -1,0 +1,8 @@
+{
+  "onnx_file_mb": 6.105646,
+  "opset": 17,
+  "images_checked": 32,
+  "max_abs_logit_diff": 2.956390380859375e-05,
+  "within_1e-4": true,
+  "same_predictions": true
+}

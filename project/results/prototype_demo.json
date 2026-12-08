@@ -1,0 +1,99 @@
+{
+  "parity": {
+    "test_images": 379,
+    "serving_accuracy": 0.9050131926121372,
+    "serving_macro_f1": 0.8973261518041061,
+    "pytorch_accuracy": 0.9050131926121372,
+    "pytorch_macro_f1": 0.8973261518041061,
+    "accuracy_difference": 0.0,
+    "macro_f1_difference": 0.0
+  },
+  "live_calls": [
+    {
+      "request": "GET /health",
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "model": "mobilenet_v3_small fine-tuned on TrashNet",
+        "classes": [
+          "cardboard",
+          "glass",
+          "metal",
+          "paper",
+          "plastic",
+          "trash"
+        ],
+        "test_macro_f1": 0.8973261518041061,
+        "uptime_s": 0.2
+      }
+    },
+    {
+      "request": "POST /predict cardboard10.jpg",
+      "true_label": "cardboard",
+      "status": 200,
+      "waste_type": "cardboard",
+      "confidence": 0.9999,
+      "correct": true,
+      "latency_ms": 14.763
+    },
+    {
+      "request": "POST /predict glass1.jpg",
+      "true_label": "glass",
+      "status": 200,
+      "waste_type": "glass",
+      "confidence": 0.9998,
+      "correct": true,
+      "latency_ms": 7.884
+    },
+    {
+      "request": "POST /predict metal102.jpg",
+      "true_label": "metal",
+      "status": 200,
+      "waste_type": "metal",
+      "confidence": 0.9895,
+      "correct": true,
+      "latency_ms": 7.375
+    },
+    {
+      "request": "POST /predict paper104.jpg",
+      "true_label": "paper",
+      "status": 200,
+      "waste_type": "paper",
+      "confidence": 1.0,
+      "correct": true,
+      "latency_ms": 7.867
+    },
+    {
+      "request": "POST /predict plastic1.jpg",
+      "true_label": "plastic",
+      "status": 200,
+      "waste_type": "glass",
+      "confidence": 0.9417,
+      "correct": false,
+      "latency_ms": 7.578
+    },
+    {
+      "request": "POST /predict trash101.jpg",
+      "true_label": "trash",
+      "status": 200,
+      "waste_type": "trash",
+      "confidence": 1.0,
+      "correct": true,
+      "latency_ms": 7.55
+    },
+    {
+      "request": "POST /predict notes.txt (invalid)",
+      "status": 400,
+      "response": {
+        "detail": "file is not a readable JPEG or PNG image"
+      }
+    },
+    {
+      "request": "POST /predict tiny.png 8x8 (invalid)",
+      "status": 400,
+      "response": {
+        "detail": "image too small: 8x8 (min 32 px per side)"
+      }
+    }
+  ]
+}

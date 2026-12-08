@@ -1,2 +1,4 @@
 mlruns/
 results/pipeline.log
+models/*.onnx
+serve/logs/

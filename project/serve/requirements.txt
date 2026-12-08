@@ -1,0 +1,8 @@
+# Deployed prototype (project). Same pinned versions as lab10/requirements.txt, plus Pillow for JPEG/PNG.
+fastapi==0.111.0
+uvicorn==0.30.1
+onnxruntime==1.18.0
+numpy==1.26.4
+pillow==10.3.0
+httpx==0.27.0
+pytest==8.2.2
