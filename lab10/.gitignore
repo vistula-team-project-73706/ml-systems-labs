@@ -2,3 +2,7 @@
 logs/
 GUIDE.md
 __pycache__/
+.pytest_cache/
+# The repo root ignores every data/ folder (raw datasets). These two small
+# frozen files are needed by the tests and CI, so they are kept.
+!data/
