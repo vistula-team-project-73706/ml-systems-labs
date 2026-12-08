@@ -57,4 +57,4 @@ Not a trigger on its own: a single drift alert. It is logged in
   standard error of about ±1.7 points at 93%. So an "accuracy drop" should
   be measured on at least about 1,000 labelled images before it triggers.
   The drift demo (`results/drift_demo/`) shows this noise: day 1 scored
-  0.955 on its 200 images, above the reference.
+  0.960 on its 200 images, above the reference.

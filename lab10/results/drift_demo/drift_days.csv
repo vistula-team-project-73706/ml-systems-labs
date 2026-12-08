@@ -1,6 +1,6 @@
 day,pixel_shift,requests,recent_mean_feature,reference_mean_feature,ks_statistic,ks_pvalue,psi,drift_alert,alert_reasons,accuracy,retrain,policy_reason
-day 1 normal,0,200,0.025517325,0.00963840913027525,0.0662,0.3540468109350398,0.03503722342743061,False,,0.955,False,no trigger (drift streak 0 day(s))
-day 2 mild shift +10,10,200,0.13085895,0.00963840913027525,0.14,0.0009539580987329824,0.2374734136766475,True,KS p = 9.54e-04 < 0.01; PSI = 0.237 > 0.2,0.935,False,no trigger (drift streak 1 day(s))
-day 3 strong shift +40,40,200,0.43457623,0.00963840913027525,0.4614,6.751639226407206e-38,4.220335423124216,True,KS p = 6.75e-38 < 0.01; PSI = 4.220 > 0.2,0.91,False,no trigger (drift streak 2 day(s))
-day 4 strong shift +40,40,200,0.438985775,0.00963840913027525,0.4564,4.779020577769071e-37,4.0739523652512775,True,KS p = 4.78e-37 < 0.01; PSI = 4.074 > 0.2,0.87,True,drift alert on 3 consecutive days (limit 3)
+day 1 normal,0,200,0.025517325,0.00963840913027525,0.0662,0.3540468109350398,0.03503722342743061,False,,0.96,False,no trigger (drift streak 0 day(s))
+day 2 mild shift +10,10,200,0.13085895,0.00963840913027525,0.14,0.0009539580987329824,0.2374734136766475,True,KS p = 9.54e-04 < 0.01; PSI = 0.237 > 0.2,0.93,False,no trigger (drift streak 1 day(s))
+day 3 strong shift +40,40,200,0.43457623,0.00963840913027525,0.4614,6.751639226407206e-38,4.220335423124216,True,KS p = 6.75e-38 < 0.01; PSI = 4.220 > 0.2,0.905,False,no trigger (drift streak 2 day(s))
+day 4 strong shift +40,40,200,0.438985775,0.00963840913027525,0.4564,4.779020577769071e-37,4.0739523652512775,True,KS p = 4.78e-37 < 0.01; PSI = 4.074 > 0.2,0.86,True,drift alert on 3 consecutive days (limit 3)
 day 5 strong shift +40,40,200,0.41462424999999997,0.00963840913027525,0.4554,7.046221509079224e-37,4.02549413137145,True,KS p = 7.05e-37 < 0.01; PSI = 4.025 > 0.2,0.91,True,drift alert on 4 consecutive days (limit 3)
