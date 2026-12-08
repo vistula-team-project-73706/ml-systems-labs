@@ -1,0 +1,4 @@
+.venv/
+logs/
+GUIDE.md
+__pycache__/

@@ -1,0 +1,27 @@
+# Lab 10 Task 5: install dependencies and run the service tests on every push.
+name: Lab 10 service tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: lab10/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r lab10/requirements.txt
+
+      - name: Run unit, API and regression tests
+        run: pytest lab10/tests -v

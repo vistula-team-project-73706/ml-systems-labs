@@ -1,0 +1,53 @@
+{
+  "name": "fashion-mnist-cnn-pruned50-int8",
+  "version": "1.0.0",
+  "file": "model.onnx",
+  "sha256": "d007a65c322cf2b75b3a4a76aaaa72a085c66ac2c90bcaca62856d5dbd1ee605",
+  "size_bytes": 489221,
+  "source": "Lab 7 TeacherCNN, structured pruning (50% of filters) + 3-epoch fine-tune; Lab 8 ONNX export (opset 17) and ONNX Runtime static int8 quantization (QDQ, per-channel weights, calibrated on 500 training images)",
+  "why_this_artifact": "Lab 8 Task 5 deployment choice for Edge/Mobile: best accuracy-latency-size trade-off (0.9265 accuracy, 0.106 ms batch-1 latency, 0.49 MB)",
+  "reference_accuracy_full_test_set": 0.9265,
+  "regression_threshold": 0.9065,
+  "input_schema": {
+    "name": "image",
+    "shape": [
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "description": "one grayscale image, pixels scaled to [0, 1] then normalized as (x - mean) / std",
+    "mean": 0.286,
+    "std": 0.353,
+    "allowed_range": [
+      -0.8101983002832861,
+      2.0226628895184136
+    ]
+  },
+  "output_schema": {
+    "probabilities": "10 floats, softmax of the logits, sum to 1",
+    "labels": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  },
+  "onnx_input_name": "image",
+  "onnx_input_shape": [
+    "batch",
+    1,
+    28,
+    28
+  ],
+  "onnx_output_name": "logits",
+  "data_files": {
+    "test_1000.npz": "332270d90b0d9ac29e9765dec8291a3047a4a27ab5442d22aebb1381b3646587",
+    "reference.npz": "73072056ebbd952d610e1309e8d77a7070e0a0b56f3d7ed4179abf0d35cb5941"
+  }
+}
