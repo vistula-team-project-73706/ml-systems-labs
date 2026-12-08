@@ -1,7 +1,7 @@
 """Regression test: the served model must keep its accuracy.
 
-Threshold = Lab 8 accuracy of this artifact (0.9265 on the full test set)
-minus 0.02 = 0.9065, on a fixed set of 1,000 test images (data/test_1000.npz).
+Threshold = Lab 8 accuracy of the chosen model (0.9265 on the full test
+set) minus 0.02 = 0.9065, on a fixed set of 1,000 test images (data/test_1000.npz).
 It runs the same ONNX model and preprocessing as the service.
 """
 
@@ -16,7 +16,7 @@ THRESHOLD = CARD["regression_threshold"]
 
 
 def test_threshold_is_lab8_accuracy_minus_002():
-    assert THRESHOLD == round(CARD["reference_accuracy_full_test_set"] - 0.02, 4) == 0.9065
+    assert THRESHOLD == round(CARD["lab8_reference_accuracy"] - 0.02, 4) == 0.9065
 
 
 def test_accuracy_on_fixed_1000_images():

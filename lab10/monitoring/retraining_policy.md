@@ -1,7 +1,7 @@
 # Retraining trigger policy
 
 Service: Fashion-MNIST classifier, model `fashion-mnist-cnn-pruned50-int8`
-v1.0.0 (`model/model_card.json`). Reference accuracy: **0.9265** (full
+v1.1.0 (`model/model_card.json`). Reference accuracy: **0.9265** (full
 test set, Lab 8).
 
 ## What is monitored

@@ -1,12 +1,13 @@
 {
   "name": "fashion-mnist-cnn-pruned50-int8",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "file": "model.onnx",
-  "sha256": "d007a65c322cf2b75b3a4a76aaaa72a085c66ac2c90bcaca62856d5dbd1ee605",
+  "sha256": "9513dd0bb8a5c6e1b4ae60cd97e65cd902c81b1b58e5e91cf0048feb4c3f4a80",
   "size_bytes": 489221,
-  "source": "Lab 7 TeacherCNN, structured pruning (50% of filters) + 3-epoch fine-tune; Lab 8 ONNX export (opset 17) and ONNX Runtime static int8 quantization (QDQ, per-channel weights, calibrated on 500 training images)",
-  "why_this_artifact": "Lab 8 Task 5 deployment choice for Edge/Mobile: best accuracy-latency-size trade-off (0.9265 accuracy, 0.106 ms batch-1 latency, 0.49 MB)",
-  "reference_accuracy_full_test_set": 0.9265,
+  "source": "Lab 7 TeacherCNN, structured pruning (50% of filters) + 3-epoch fine-tune; Lab 8 ONNX export (opset 17); ONNX Runtime static int8 quantization (QDQ, per-channel int8 weights, uint8 activations, reduce_range=True, calibrated on the Lab 8 500 training images)",
+  "why_this_artifact": "Lab 8 Task 5 deployment choice for Edge/Mobile: best accuracy-latency-size trade-off (0.9265 accuracy, 0.106 ms batch-1 latency, 0.49 MB). Re-quantized with reduce_range=True after CI showed the Lab 8 int8 file lost 4 points of accuracy on x86 (AVX2 saturation)",
+  "lab8_reference_accuracy": 0.9265,
+  "accuracy_full_test_set_arm64": 0.9267,
   "regression_threshold": 0.9065,
   "input_schema": {
     "name": "image",
