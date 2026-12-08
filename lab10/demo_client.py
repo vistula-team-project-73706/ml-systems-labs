@@ -62,4 +62,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except httpx.ConnectError:
+        sys.exit("Cannot reach the server. Start it first in another terminal (and keep it running):\n"
+                 "    lab10/.venv/bin/uvicorn app.main:app --app-dir lab10 --port 8000")
